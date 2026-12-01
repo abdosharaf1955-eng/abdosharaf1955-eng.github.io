@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Renoom — Something innovative is being invented for homes. Under construction, launching soon." />
+    <link rel="icon" href="data:," />
+    <title>Renoom — Under Construction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: #0f2340;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      main {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px 24px 48px;
+      }
+
+      /* ---- Brand: animated SVG key mark + wordmark ---- */
+      .brand {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 3vw, 22px);
+        width: min(620px, 92vw);
+      }
+      .mark {
+        flex: 0 0 37%;
+        width: 37%;
+        height: auto;
+        display: block;
+        overflow: visible;
+      }
+      .wordmark {
+        display: flex;
+        font-family: "Nunito", "Manrope", system-ui, sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.9rem, 13.5vw, 4.9rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .wordmark span { display: inline-block; }
+
+      /* Traveling light pulse layer (effect only — hidden until animated in) */
+      .pulses { opacity: 0; }
+
+      .tagline {
+        margin: 30px 0 0;
+        font-size: clamp(1.125rem, 4.6vw, 1.5rem);
+        line-height: 1.35;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #0b2a4a;
+        max-width: 28ch;
+        text-wrap: balance;
+      }
+      .status {
+        margin: 12px 0 0;
+        font-size: clamp(0.9375rem, 3.6vw, 1.0625rem);
+        line-height: 1.5;
+        font-weight: 500;
+        color: #5a6b7f;
+        max-width: 36ch;
+        text-wrap: balance;
+      }
+
+      @media (min-width: 640px) {
+        main { padding: 48px 32px 64px; }
+        .tagline { margin-top: 38px; }
+        .status { margin-top: 14px; }
+      }
+
+      /* ---- Motion on the logo itself (off entirely for reduced-motion) ---- */
+      @media (prefers-reduced-motion: no-preference) {
+        /* 1 — the line draws itself on load */
+        .loop-line {
+          stroke-dasharray: 100;
+          stroke-dashoffset: 100;
+          animation: draw 2.3s cubic-bezier(0.6, 0.05, 0.3, 1) 0.15s both;
+        }
+        .teeth {
+          stroke-dasharray: 100;
+          stroke-dashoffset: 100;
+          animation: draw 0.5s ease-out 2.15s both;
+        }
+        .dot {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        .dot-a { animation-delay: 1.05s; }
+        .dot-b { animation-delay: 1.95s; }
+
+        /* 2 — a pulse of light travels the path, like data flowing */
+        .pulses { animation: fade-in 0.9s ease-out 2.5s both; }
+        .travel {
+          stroke-dasharray: 13 87;
+          animation: travel 3.6s linear 2.5s infinite;
+        }
+
+        /* 3 — the gradient slowly shifts along the line */
+        .mark { animation: hue-drift 12s ease-in-out 3s infinite alternate; }
+        .gs-2 { animation: shift-a 9s ease-in-out infinite alternate; }
+        .gs-3 { animation: shift-b 11s ease-in-out infinite alternate; }
+        .gs-4 { animation: shift-c 10s ease-in-out infinite alternate; }
+
+        /* Wordmark letters ride in as the line finishes */
+        .wordmark span {
+          opacity: 0;
+          animation: fade-up 0.55s ease-out both;
+          animation-delay: calc(0.95s + var(--i) * 0.08s);
+        }
+        .tagline { animation: fade-up 0.7s ease-out 1.7s both; }
+        .status  { animation: fade-up 0.7s ease-out 1.95s both; }
+
+        @keyframes draw {
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes pop {
+          from { transform: scale(0); }
+          to { transform: scale(1); }
+        }
+        @keyframes travel {
+          from { stroke-dashoffset: 100; }
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes fade-up {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes hue-drift {
+          from { filter: hue-rotate(-7deg); }
+          to { filter: hue-rotate(7deg); }
+        }
+        @keyframes shift-a {
+          from { stop-color: #0a4396; }
+          to { stop-color: #0a6aa8; }
+        }
+        @keyframes shift-b {
+          from { stop-color: #0878a8; }
+          to { stop-color: #089e9a; }
+        }
+        @keyframes shift-c {
+          from { stop-color: #0aa88f; }
+          to { stop-color: #0abfa0; }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="brand" aria-label="Renoom">
+        <svg class="mark" viewBox="0 0 1000 560" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#071a63" />
+              <stop class="gs-2" offset="0.3" stop-color="#0a4396" />
+              <stop class="gs-3" offset="0.55" stop-color="#0878a8" />
+              <stop class="gs-4" offset="0.78" stop-color="#0aa88f" />
+              <stop offset="1" stop-color="#0cc7a5" />
+            </linearGradient>
+          </defs>
+
+          <!-- the key: one continuous flowing infinity-loop line -->
+          <path class="loop-line" pathLength="100" fill="none" stroke="url(#lg)" stroke-width="60" stroke-linecap="round"
+            d="M 394 138
+               C 305 50, 125 75, 96 195
+               C 66 305, 125 430, 248 460
+               C 370 490, 470 395, 545 300
+               C 615 210, 650 110, 745 94
+               C 848 90, 924 172, 922 272
+               C 920 378, 848 452, 748 453
+               C 722 454, 706 450, 694 437" />
+          <!-- key teeth -->
+          <path class="teeth" pathLength="100" fill="none" stroke="url(#lg)" stroke-width="60" stroke-linecap="round"
+            d="M 793 435 L 793 530 M 880 400 L 880 530" />
+
+          <!-- light pulse travelling the line -->
+          <g class="pulses" fill="none" stroke-linecap="round">
+            <path class="travel" pathLength="100" stroke="#2dd4bf" stroke-width="46" opacity="0.25"
+              d="M 394 138
+                 C 305 50, 125 75, 96 195
+                 C 66 305, 125 430, 248 460
+                 C 370 490, 470 395, 545 300
+                 C 615 210, 650 110, 745 94
+                 C 848 90, 924 172, 922 272
+                 C 920 378, 848 452, 748 453
+                 C 722 454, 706 450, 694 437" />
+            <path class="travel" pathLength="100" stroke="#d9fff8" stroke-width="22" opacity="0.95"
+              style="filter: drop-shadow(0 0 7px rgba(45, 212, 191, 0.95));"
+              d="M 394 138
+                 C 305 50, 125 75, 96 195
+                 C 66 305, 125 430, 248 460
+                 C 370 490, 470 395, 545 300
+                 C 615 210, 650 110, 745 94
+                 C 848 90, 924 172, 922 272
+                 C 920 378, 848 452, 748 453
+                 C 722 454, 706 450, 694 437" />
+          </g>
+
+          <!-- the two dots on the line -->
+          <circle class="dot dot-a" cx="467" cy="150" r="27" fill="url(#lg)" />
+          <circle class="dot dot-b" cx="653" cy="360" r="27" fill="url(#lg)" />
+        </svg>
+        <span class="wordmark" aria-hidden="true"><span style="--i:0; color:#081c66;">R</span><span style="--i:1; color:#0a3a92;">e</span><span style="--i:2; color:#0a63a6;">n</span><span style="--i:3; color:#08919e;">o</span><span style="--i:4; color:#0aa78d;">o</span><span style="--i:5; color:#0cc2a2;">m</span></span>
+      </h1>
+      <p class="tagline">Something innovative is being invented for homes.</p>
+      <p class="status">Renoom is under construction — launching soon.</p>
+    </main>
+  </body>
+</html>
